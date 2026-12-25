@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: >-
+  If you use this work, please cite it as below.
+type: software
+title: "The Zilber-Pink Conjecture for Drinfeld Modules in Low Dimension"
+abstract: >-
+  We prove the Zilber-Pink conjecture for products of Drinfeld F_q[T]-modules of generic
+  characteristic whose dimension is at most four, defined over the algebraic closure of F_q(θ).
+  More generally, in a product of any dimension, every subvariety contained in a special
+  subvariety of dimension at most four has only finitely many maximal atypical subvarieties. The
+  proof follows the strategy of Pila and Zannier. It combines the weak Zilber-Pink theorem for
+  these products with a bounded height theorem, lower bounds for Galois orbits, the rigid analytic
+  counting theorem of Binyamini and Kato, and a Mordell-Lang theorem for curves.
+authors:
+  - given-names: Aleksandar
+    family-names: Todorov
+    orcid: "https://orcid.org/0009-0004-3669-7521"
+license: Apache-2.0
+repository-code: "https://github.com/atodorov284/drinfeld-zilber-pink-low-dimension"
+url: "https://github.com/atodorov284/drinfeld-zilber-pink-low-dimension"
+keywords:
+  - Zilber-Pink conjecture
+  - unlikely intersections
+  - Drinfeld modules
+  - optimal subvarieties
+  - bounded height
+  - Galois orbits
+  - rigid analytic geometry
+  - Mordell-Lang
+  - positive characteristic
