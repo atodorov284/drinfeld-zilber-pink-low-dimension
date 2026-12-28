@@ -1095,13 +1095,17 @@ instance : One (SkewLaurent s) :=
 
 theorem coeff_one : (1 : SkewLaurent s).coeff = fun k => if k = 0 then 1 else 0 := rfl
 
+/-- The product coefficients vanish in large degree. -/
+theorem mulCoeff_bdd (f g : SkewLaurent s) :
+    ∃ B : ℤ, ∀ k, B < k → mulCoeff s f.coeff g.coeff k = 0 := by
+  obtain ⟨Bf, hBf0, hBf⟩ := f.bdd_nonneg
+  obtain ⟨Bg, hBg0, hBg⟩ := g.bdd_nonneg
+  refine ⟨Bf + Bg, fun m hm => ?_⟩
+  rw [mulCoeff_eq_sum hBf hBg m (a := m - Bg) (b := Bf) le_rfl le_rfl]
+  rw [Finset.Icc_eq_empty (by omega), Finset.sum_empty]
+
 instance : Mul (SkewLaurent s) :=
-  ⟨fun f g => ⟨mulCoeff s f.coeff g.coeff, by
-    obtain ⟨Bf, hBf0, hBf⟩ := f.bdd_nonneg
-    obtain ⟨Bg, hBg0, hBg⟩ := g.bdd_nonneg
-    refine ⟨Bf + Bg, fun m hm => ?_⟩
-    rw [mulCoeff_eq_sum hBf hBg m (a := m - Bg) (b := Bf) le_rfl le_rfl]
-    rw [Finset.Icc_eq_empty (by omega), Finset.sum_empty]⟩⟩
+  ⟨fun f g => ⟨mulCoeff s f.coeff g.coeff, mulCoeff_bdd f g⟩⟩
 
 theorem coeff_mul (f g : SkewLaurent s) : (f * g).coeff = mulCoeff s f.coeff g.coeff := rfl
 

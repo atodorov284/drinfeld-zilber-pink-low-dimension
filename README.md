@@ -53,8 +53,9 @@ in namespace `ZilberPinkLowDim`, and both are checked by Comparator against
 
 `Challenge.lean` imports Mathlib and the Tau Ceti modules on function fields that the definition
 of the height uses, restates every definition that the two statements use, and states them with
-`sorry`. The auxiliary lemmas that these definitions need are stated there with `sorry` as well,
-and are proved in the development. The conjecture in Corollary 1.2 is `ZilberPink.ZPConj`, the relative form in which
+`sorry`. The 37 auxiliary lemmas that these definitions need are stated there with `sorry` as
+well and are listed in [`comparator.json`](comparator.json) next to the two theorems, so Comparator
+checks that the development proves them. The conjecture in Corollary 1.2 is `ZilberPink.ZPConj`, the relative form in which
 $`V`$ has finitely many maximal atypical subvarieties in every special subvariety containing it.
 The field $`\bar k`$ is any algebraically closed algebraic extension of $`k`$, and $`\Omega`$
 ranges over the algebraically closed $`\bar k`$-algebras in one universe. Varieties are sets of
@@ -111,11 +112,13 @@ lake build
 lake env lean scripts/PrintAxioms.lean
 ```
 
-The last command prints, for both theorems of `Main.lean`,
+The last command prints the axioms of every theorem in `comparator.json`. Both main theorems give
 
 ```
 depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+and the auxiliary lemmas use at most these three axioms.
 
 To check that the development proves exactly the statements in `Challenge.lean`:
 

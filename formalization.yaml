@@ -147,7 +147,9 @@ status:
   scope: >-
     Theorem 1.1 and Corollary 1.2 of the preprint are formalized, together with the results of
     Sections 3 to 10 on which they depend. The Comparator configuration selects Theorem 1.1 and
-    Corollary 1.2. Both carry eight hypotheses for results not available in Lean: H_Pink, H_Tate,
+    Corollary 1.2, together with the 37 auxiliary lemmas that the definitions in their statements
+    use, which Challenge.lean states with sorry. The two theorems carry eight hypotheses for
+    results not available in Lean: H_Pink, H_Tate,
     H_PinkRutsche, H_BosserGalateau, H_BinyaminiKato, H_Zywina, H_Poonen and SiuHyp.H_Siu. Seven are
     published theorems, H_PinkRutsche in an equivalent finite-level form and SiuHyp.H_Siu
     specialised to graph models. H_BinyaminiKato is the form of the Binyamini-Kato theorem

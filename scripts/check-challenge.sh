@@ -2,7 +2,7 @@
 # Quick local stand-in for `lake comparator` (which needs Linux with bwrap).
 #
 # For every project constant reachable from the theorems in comparator.json, it
-# compares kind, universe parameters, type and, for definitions, value
+# compares kind, universe parameters, type and (except for those theorems) value
 # between the Challenge and Solution environments, as Comparator does. It does not
 # replace Comparator: it does not re-check proofs in a sandbox or check axioms
 # (for those, see scripts/PrintAxioms.lean and the "Palomar checks" workflow).
@@ -33,7 +33,7 @@ run_cmd do
     if seen.contains n || !isOurs n then continue
     seen := seen.insert n
     let some ci := env.find? n | out := out.push s!"{n} MISSING"; continue
-    let v := if targets.contains n || ci matches .thmInfo _ then none else ci.value? (allowOpaque := true)
+    let v := if targets.contains n then none else ci.value? (allowOpaque := true)
     let kind := match ci with
       | .defnInfo _ => "def" | .thmInfo _ => "theorem" | .opaqueInfo _ => "opaque"
       | .inductInfo _ => "inductive" | .ctorInfo _ => "constructor" | .recInfo _ => "recursor" | _ => "other"
