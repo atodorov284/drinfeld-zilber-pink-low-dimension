@@ -1,0 +1,211 @@
+# Metadata for the Palomar registry (formalization.yaml v0.4).
+# Palomar admits only humans in project.authors and project.responsible_maintainers,
+# the AI systems that wrote the Lean code are credited under automation.methods.
+version: "v0.4"
+
+project:
+  name: "The Zilber-Pink Conjecture for Drinfeld Modules in Low Dimension"
+  description: |-
+    Let q be a prime power, let k = F_q(θ), and let G be a product of Drinfeld F_q[T]-modules of generic characteristic with coefficients in the algebraic closure of k. The formalization covers the paper "The Zilber-Pink Conjecture for Drinfeld Modules in Low Dimension", which proves the Zilber-Pink conjecture for G when the dimension of G is at most four. More generally, in a product of any dimension, every subvariety contained in a special subvariety of dimension at most four has only finitely many maximal atypical subvarieties.
+
+    The principal results are Theorem 1.1, the finiteness of maximal atypical subvarieties for subvarieties whose special closure has dimension at most four, and Corollary 1.2, the Zilber-Pink conjecture for products of dimension at most four. The proof follows the strategy of Pila and Zannier. It combines the weak Zilber-Pink theorem for these products with a bounded height theorem, lower bounds for Galois orbits, the rigid analytic counting theorem of Binyamini and Kato, and a Mordell-Lang theorem for curves.
+
+    Both statements carry eight hypotheses for results that are not available in Lean. Five are published theorems in their published form: Pink's open image theorem and the Tate conjecture for Drinfeld modules (the hypotheses of the companion formalizations), the open image theorem at infinity and the Frobenius norms of Zywina, the height lower bound of Bosser and Galateau, and Poonen's finite generation lemma. Two are published theorems in a reformulated form: adelic openness of Pink and Rütsche, stated in an equivalent form at finite level, and Siu's inequality in the form of Cutkosky, specialised to the graph models used in the proof. The eighth is the form of the counting theorem of Binyamini and Kato that Theorem 7.1 of the paper derives from their Theorem 5.1.3 and two results of their paper. This derivation is part of the paper and is not formalized.
+  authors:
+    - "Aleksandar Todorov"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksandar Todorov"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11G09"   # Drinfeld modules, higher-dimensional motives
+    - "11G50"   # Heights
+    - "14G22"   # Rigid analytic geometry
+    - "14G17"   # Positive characteristic ground fields in algebraic geometry
+
+sources:
+  - title: "The Zilber-Pink Conjecture for Drinfeld Modules in Low Dimension"
+    authors:
+      - "Aleksandar Todorov"
+    type: "paper"
+    location: "Hexagon preprint hexagon:2612.07890 (2026), https://hexagonmath.org/2612.07890"
+    relationship: "formalizes"
+    note: >-
+      The accompanying preprint, included in this repository as a PDF. Theorem 1.1 and
+      Corollary 1.2 are formalized and are the statements selected for Comparator.
+  - title: "Uniform Ax-Schanuel and Weak Zilber-Pink for Drinfeld Modules"
+    authors:
+      - "Aleksandar Todorov"
+    type: "paper"
+    location: "Hexagon preprint hexagon:2612.07175 (2026), https://hexagonmath.org/2612.07175"
+    relationship: "background"
+    note: >-
+      Earlier work of the author. Its results on special subgroups, the analytic Ax-Schanuel
+      theorem and the finiteness of weakly optimal closures are inputs of the proof. Its
+      formalization (doi:10.5281/zenodo.25611998) is copied into DrinfeldZilberPinkLowDim/WeakZilberPink,
+      as far as the proofs use it.
+  - title: "A Unified Schanuel Inequality for Drinfeld Modules"
+    authors:
+      - "Aleksandar Todorov"
+    type: "paper"
+    location: "Hexagon preprint hexagon:2612.05993 (2026), https://hexagonmath.org/2612.05993"
+    relationship: "background"
+    note: >-
+      Earlier work of the author, the transcendence input of the weak Zilber-Pink theorem. Its
+      formalization (doi:10.5281/zenodo.25572795) is copied into DrinfeldZilberPinkLowDim/Unified,
+      as far as the proofs use it.
+  - title: "The Mumford-Tate conjecture for Drinfeld-modules"
+    authors:
+      - "Richard Pink"
+    type: "paper"
+    location: "Publ. Res. Inst. Math. Sci. 33 (1997), 393-425, Theorem 0.2"
+    relationship: "background"
+    note: "The open image theorem, assumed as the hypothesis H_Pink."
+  - title: "Image of the group ring of the Galois representation associated to Drinfeld modules"
+    authors:
+      - "Richard Pink"
+      - "Egon Rütsche"
+    type: "paper"
+    location: "J. Number Theory 129 (2009), 866-881, Theorem 1.1"
+    relationship: "background"
+    note: >-
+      The Tate conjecture for Drinfeld modules, proved by Taguchi and by Tamagawa, in the form
+      stated in Theorem 1.1. This is the form assumed as the hypothesis H_Tate.
+  - title: "Adelic openness for Drinfeld modules in generic characteristic"
+    authors:
+      - "Richard Pink"
+      - "Egon Rütsche"
+    type: "paper"
+    location: "J. Number Theory 129 (2009), 882-907, Theorem 0.2"
+    relationship: "background"
+    note: "Openness of the adelic Galois image, assumed at finite level as the hypothesis H_PinkRutsche."
+  - title: "Lower bounds for the canonical height on Drinfeld modules"
+    authors:
+      - "Vincent Bosser"
+      - "Aurélien Galateau"
+    id: "doi:10.1093/imrn/rnx112"
+    type: "paper"
+    location: "Theorem 1.8"
+    relationship: "background"
+    note: "The lower bound for the canonical height, assumed as the hypothesis H_BosserGalateau."
+  - title: "Rational points of rigid-analytic sets: a Pila-Wilkie-type theorem"
+    authors:
+      - "Gal Binyamini"
+      - "Fumiharu Kato"
+    id: "doi:10.2140/ant.2025.19.1581"
+    type: "paper"
+    location: "Theorem 5.1.3, Proposition 3.3.1(b), Lemma 2.12.2"
+    relationship: "background"
+    note: >-
+      The rigid analytic counting theorem, assumed as the hypothesis H_BinyaminiKato in the
+      structural form of Theorem 7.1 of the paper, which derives it from these results.
+  - title: "The Sato-Tate law for Drinfeld modules"
+    authors:
+      - "David Zywina"
+    id: "doi:10.1090/tran/6577"
+    type: "paper"
+    location: "Theorems 1.1 and 1.2, Lemmas 2.2 and 2.3, Example 2.4 (numbering of arXiv:1110.4098v1)"
+    relationship: "background"
+    note: "The open image theorem at infinity and the Frobenius norms, assumed as the hypothesis H_Zywina."
+  - title: "Local height functions and the Mordell-Weil theorem for Drinfeld modules"
+    authors:
+      - "Bjorn Poonen"
+    type: "paper"
+    location: "Compositio Math. 97 (1995), 349-368, Lemma 4"
+    relationship: "background"
+    note: "Finite rank submodules are finitely generated, assumed as the hypothesis H_Poonen."
+  - title: "Teissier's problem on inequalities of nef divisors"
+    authors:
+      - "Steven Dale Cutkosky"
+    id: "doi:10.1142/S0219498815400022"
+    type: "paper"
+    location: "Proposition 5.4"
+    relationship: "background"
+    note: >-
+      Siu's inequality over an arbitrary field, with the volume a limit by Lazarsfeld and
+      Mustață, Ann. Sci. ENS 42 (2009), Theorem A. Assumed for graph models as the hypothesis
+      SiuHyp.H_Siu.
+
+related_formalizations:
+  - id: "doi:10.5281/zenodo.25611998"
+    relationship: "builds-on"
+    note: >-
+      Formalization of the companion paper Uniform Ax-Schanuel and Weak Zilber-Pink for Drinfeld
+      Modules (https://github.com/atodorov284/drinfeld-weak-zilber-pink). The part used here is
+      copied into DrinfeldZilberPinkLowDim/WeakZilberPink and DrinfeldZilberPinkLowDim/ZilberPink.
+  - id: "doi:10.5281/zenodo.25572795"
+    relationship: "builds-on"
+    note: >-
+      Formalization of the companion paper A Unified Schanuel Inequality for Drinfeld Modules
+      (https://github.com/atodorov284/unified-drinfeld-schanuel). The part used here is copied
+      into DrinfeldZilberPinkLowDim/Unified.
+
+status:
+  scope: >-
+    Theorem 1.1 and Corollary 1.2 of the preprint are formalized, together with the results of
+    Sections 3 to 10 on which they depend. The Comparator configuration selects Theorem 1.1 and
+    Corollary 1.2. Both carry eight hypotheses for results not available in Lean: H_Pink, H_Tate,
+    H_PinkRutsche, H_BosserGalateau, H_BinyaminiKato, H_Zywina, H_Poonen and SiuHyp.H_Siu. Seven are
+    published theorems, H_PinkRutsche in an equivalent finite-level form and SiuHyp.H_Siu
+    specialised to graph models. H_BinyaminiKato is the form of the Binyamini-Kato theorem
+    derived in Theorem 7.1 of the paper, and this derivation is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "ZilberPinkLowDim.main"
+      file: "DrinfeldZilberPinkLowDim/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ZilberPinkLowDim.cor_main"
+      file: "DrinfeldZilberPinkLowDim/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5 (Anthropic)"
+        - "Claude Sonnet 5.5 (Anthropic)"
+      framework: "Claude Code"
+      prompting_notes: >-
+        Proof development, statement review, integration and assembly, under human direction.
+  notes: >-
+    All of this work was carried out with Claude (Anthropic), mainly Claude Opus 5.5, under the
+    direction of A. Todorov: developing the mathematics and proofs, checking them through
+    independent AI reviews, preparing the manuscript, and writing the Lean code, which is checked
+    by the Lean kernel. Todorov directed and checked the work and takes full responsibility for
+    its content.
+
+fidelity:
+  divergences: >-
+    The algebraic closure of k is any algebraically closed algebraic extension Kb of k, and the
+    fields Ω range over the algebraically closed Kb-algebras in one universe. Varieties are sets
+    of points cut out by ideals of polynomials, and special subvarieties are torsion translates
+    of the special subgroups of the formalization of the weak Zilber-Pink theorem. The
+    conjecture of Corollary 1.2 is stated in the relative form, in which a subvariety has
+    finitely many maximal atypical subvarieties in every special subvariety containing it, as
+    in Theorem 1.1. The field C_∞ in H_BinyaminiKato is replaced by every field with the
+    properties of C_∞ listed in the class CinfField. H_PinkRutsche is stated at finite level,
+    which is equivalent to openness, and H_BinyaminiKato is the structural form of Theorem 7.1
+    of the paper rather than a verbatim statement of Binyamini and Kato.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The theorem statements were frozen before their proofs and audited against the manuscript by
+    independent AI agent sessions on 2026-12-25 and 2026-12-26. Each external hypothesis was
+    checked against its source by AI agent sessions, which also confirmed that each is applied
+    within the hypotheses of its source. The library was checked with lake build in the Lean module system,
+    an axiom audit printing only propext, Classical.choice and Quot.sound for both theorems, and
+    the local Challenge/Solution comparison. No human review independent of the author has been
+    performed.

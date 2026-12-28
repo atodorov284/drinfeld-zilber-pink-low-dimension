@@ -2,7 +2,7 @@
   "title": "The Zilber-Pink Conjecture for Drinfeld Modules in Low Dimension",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "<p>We prove the Zilber-Pink conjecture for products of Drinfeld $\\mathbb{F}_q[T]$-modules of generic characteristic whose dimension is at most four, defined over the algebraic closure of $\\mathbb{F}_q(\\theta)$. More generally, in a product of any dimension, every subvariety contained in a special subvariety of dimension at most four has only finitely many maximal atypical subvarieties. The proof follows the strategy of Pila and Zannier. It combines the weak Zilber-Pink theorem for these products with a bounded height theorem, lower bounds for Galois orbits, the rigid analytic counting theorem of Binyamini and Kato, and a Mordell-Lang theorem for curves.</p>",
+  "description": "<p>We prove the Zilber-Pink conjecture for products of Drinfeld $\\mathbb{F}_q[T]$-modules of generic characteristic whose dimension is at most four, defined over the algebraic closure of $\\mathbb{F}_q(\\theta)$. More generally, in a product of any dimension, every subvariety contained in a special subvariety of dimension at most four has only finitely many maximal atypical subvarieties. The proof follows the strategy of Pila and Zannier. It combines the weak Zilber-Pink theorem for these products with a bounded height theorem, lower bounds for Galois orbits, the rigid analytic counting theorem of Binyamini and Kato, and a Mordell-Lang theorem for curves. The results of this paper are formally verified in the Lean 4 proof assistant.</p>",
   "creators": [
     {
       "name": "Todorov, Aleksandar",
@@ -43,6 +43,12 @@
     {
       "identifier": "https://hexagonmath.org/2612.05993",
       "relation": "references",
+      "resource_type": "publication-preprint",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://hexagonmath.org/2612.07890",
+      "relation": "isIdenticalTo",
       "resource_type": "publication-preprint",
       "scheme": "url"
     }
